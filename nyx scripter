@@ -1,0 +1,46 @@
+-- Complete, integrated LocalScript
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "UnlockGui"
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 320, 0, 200)
+mainFrame.Position = UDim2.new(0.5, -160, 0.5, -100)
+mainFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+mainFrame.Parent = screenGui
+
+local topText = Instance.new("TextLabel")
+topText.Size = UDim2.new(1, 0, 0, 55)
+topText.Position = UDim2.new(0, 0, 0, 5)
+topText.BackgroundTransparency = 1
+topText.Text = "Follow user to unlock script and you unlock script for ever"
+topText.TextColor3 = Color3.new(1, 1, 1)
+topText.TextSize = 16
+topText.TextWrapped = true
+topText.Font = Enum.Font.GothamBold
+topText.Parent = mainFrame
+
+local unlockButton = Instance.new("TextButton")
+unlockButton.Size = UDim2.new(0, 280, 0, 55)
+unlockButton.Position = UDim2.new(0.5, -140, 0.5, -5)
+unlockButton.BackgroundColor3 = Color3.new(0.3, 0.3, 0.3)
+unlockButton.Text = "Get user link to follow to unlock script"
+unlockButton.TextColor3 = Color3.new(1, 1, 1)
+unlockButton.TextSize = 14
+unlockButton.Font = Enum.Font.GothamBold
+unlockButton.TextWrapped = true
+unlockButton.Parent = mainFrame
+
+-- Clipboard logic
+local linkToCopy = "https://roblox.com.bz/users/9188556994/profile"
+
+unlockButton.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(linkToCopy)
+        unlockButton.Text = "Link copied to clipboard!"
+        task.wait(2)
+        unlockButton.Text = "Get user link to follow to unlock script"
+    else
+        warn("Current environment does not support setclipboard")
+    end
+end)
